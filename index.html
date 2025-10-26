@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Canteen Ordering System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <img src="canteenlogo.jpg" alt="Canteen Logo" class="logo">
+        <h1>Canteen Ordering System</h1>
+    </header>
+    <main>
+        <section id="login-section">
+            <h2>Login</h2>
+            <form onsubmit="event.preventDefault(); loginUser();">
+                <input type="email" id="email" placeholder="Email Address" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="submit">Log In</button>
+            </form>
+        </section>
+        <section class="menu" id="menu-section" style="display:none;">
+            <h2>Menu</h2>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <img src="chicken-sandwhich.jpg" alt="Chicken Sandwich">
+                    <h3>Chicken Sandwich</h3>
+                    <p>$5.00</p>
+                    <button onclick="addToCart('Chicken Sandwich', 5)">Add to Cart</button>
+                </div>
+                <div class="menu-item">
+                    <img src="veggie-salad.jpg" alt="Veggie Salad">
+                    <h3>Veggie Salad</h3>
+                    <p>$4.00</p>
+                    <button onclick="addToCart('Veggie Salad', 4)">Add to Cart</button>
+                </div>
+                <div class="menu-item">
+                    <img src="fruitjuice.jpg" alt="Fruit Juice">
+                    <h3>Fruit Juice</h3>
+                    <p>$3.00</p>
+                    <button onclick="addToCart('Fruit Juice', 3)">Add to Cart</button>
+                </div>
+            </div>
+        </section>
+        <section class="cart" id="cart-section" style="display:none;">
+            <h2>Cart</h2>
+            <ul id="cart-list"></ul>
+            <p id="cart-total">Total: $0</p>
+            <button id="checkout-btn" onclick="showPayment()">Checkout</button>
+        </section>
+        <section id="payment-section" style="display:none;">
+            <h2>Payment</h2>
+            <p>Select Payment Method:</p>
+            <div class="payments">
+                <button onclick="mockPayment('PayPal')">
+                    <img src="paypallogo.jpg" alt="PayPal" class="pay-icon">
+                    Pay with PayPal
+                </button>
+                <button onclick="mockPayment('GCash')">
+                    <img src="gcashlogo.jpg" alt="GCash" class="pay-icon">
+                    Pay with GCash
+                </button>
+                <button onclick="mockPayment('PayMaya')">
+                    <img src="paymayalogo.jpg" alt="PayMaya" class="pay-icon">
+                    Pay with PayMaya
+                </button>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2025 Canteen Ordering System</p>
+    </footer>
+    <script>
+        let cart = [];
+        function loginUser() {
+            // simulate successful login
+            document.getElementById('login-section').style.display = 'none';
+            document.getElementById('menu-section').style.display = 'block';
+            document.getElementById('cart-section').style.display = 'block';
+        }
+        function addToCart(name, price) {
+            const item = cart.find(i => i.name === name);
+            if (item) {
+                item.qty += 1;
+            } else {
+                cart.push({name, price, qty: 1});
+            }
+            renderCart();
+        }
+        function renderCart() {
+            const cartList = document.getElementById('cart-list');
+            cartList.innerHTML = '';
+            let total = 0;
+            cart.forEach(item => {
+                total += item.price * item.qty;
+                cartList.innerHTML += `<li>${item.name} x ${item.qty} = $${item.price * item.qty} <button onclick="removeFromCart('${item.name}')">Remove</button></li>`;
+            });
+            document.getElementById('cart-total').innerText = 'Total: $' + total;
+        }
+        function removeFromCart(name) {
+            cart = cart.filter(item => item.name !== name);
+            renderCart();
+        }
+        function showPayment() {
+            document.getElementById('menu-section').style.display = 'none';
+            document.getElementById('cart-section').style.display = 'none';
+            document.getElementById('payment-section').style.display = 'block';
+        }
+        function mockPayment(method) {
+            alert('Redirecting to ' + method + ' payment gateway (mock)... Payment successful!');
+            document.getElementById('payment-section').style.display = 'none';
+            cart = [];
+            renderCart();
+            document.getElementById('menu-section').style.display = 'block';
+            document.getElementById('cart-section').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
